@@ -46,7 +46,7 @@ The application provides role-based access, request management, operational dash
 - **Request Assignment:** Support agents can review and assign requests.
 - **Priority Management:** Handle Critical, High, Medium, and Low priority requests.
 - **SLA Monitoring:** Track request deadlines and identify overdue requests.
-- **Dashboard:** View request volume, status distribution, and SLA performance.
+- **Operational Dashboard:** View request volume, status distribution, and SLA performance.
 - **Comments and Activity Logs:** Maintain request discussions and action history.
 - **Input Validation:** Validate request data and enforce ownership and role permissions.
 - **Database Migrations:** Manage database schema changes through SQL migrations.
@@ -70,14 +70,23 @@ The application provides role-based access, request management, operational dash
 ## Project Structure
 
 ```text
-HelpHarbor Service Desk/
+HelpHarbor-Service-Desk/
 ├── client/
 │   ├── src/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── style.css
 │   ├── index.html
 │   └── package.json
 ├── server/
 │   ├── migrations/
+│   │   └── 001_initial.sql
 │   ├── src/
+│   │   ├── config.js
+│   │   ├── db.js
+│   │   ├── index.js
+│   │   ├── migrate.js
+│   │   └── seed.js
 │   ├── .env.example
 │   └── package.json
 ├── docs/
@@ -107,13 +116,13 @@ Install the following before running the project:
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd "HelpHarbor Service Desk"
+git clone https://github.com/tausif0786/HelpHarbor-Service-Desk.git
+cd HelpHarbor-Service-Desk
 ```
 
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual repository URL.
-
 ### 2. Install Dependencies
+
+Run these commands from the project root:
 
 ```bash
 npm install
@@ -161,6 +170,8 @@ This creates the required database tables and tracks applied migrations.
 
 ### 6. Seed Demo Data
 
+Run:
+
 ```bash
 npm run seed
 ```
@@ -171,17 +182,21 @@ This creates or updates the 10 demo user accounts and inserts sample service req
 
 ### 7. Start the Application
 
+Run:
+
 ```bash
 npm run dev
 ```
 
 Open the frontend:
 
+```text
 http://localhost:5173
+```
 
 If port 5173 is already occupied, Vite may automatically select another available port, such as 5174. Use the URL displayed in your terminal.
 
-## User Roles
+## User Roles and Permissions
 
 | Role | Permissions |
 |---|---|
@@ -217,6 +232,21 @@ Foreign keys and indexes are included to support relational integrity and data a
 
 The migration runner tracks applied migrations in `schema_migrations`.
 
+## API Overview
+
+The backend exposes REST API endpoints for:
+
+| Module | Endpoint examples |
+|---|---|
+| Authentication | `/api/auth/login`, `/api/auth/me` |
+| Dashboard | `/api/dashboard` |
+| Requests | `/api/requests` |
+| Request Details | `/api/requests/:id` |
+| Comments | `/api/requests/:id/comments` |
+| Users | `/api/users` |
+| Activity | `/api/activity` |
+| Health | `/api/health` |
+
 ## Validation and Security
 
 The application includes:
@@ -225,7 +255,7 @@ The application includes:
 - Password hashing with bcryptjs.
 - Role-based access checks.
 - Request ownership validation.
-- Input validation.
+- Input validation using Zod.
 - Parameterized SQL queries.
 - Security headers using Helmet.
 - Rate limiting.
@@ -244,7 +274,7 @@ Supporting documentation:
 - Architecture: `docs/ARCHITECTURE.md`
 - Demo walkthrough: `docs/DEMO_SCRIPT.md`
 
-Record actual test results before reporting the project as fully tested.
+The test plan distinguishes Passed and Pending scenarios. A feature should only be reported as tested after its expected behaviour has been verified.
 
 ## Known Limitations
 
@@ -253,6 +283,7 @@ Record actual test results before reporting the project as fully tested.
 - File attachments are not implemented.
 - External identity provider integration is not implemented.
 - External ticketing system integrations are not implemented.
+- Priority filtering is not claimed as an implemented feature.
 - Production deployment requires managed MySQL, HTTPS, secure secrets, backups, and monitoring.
 
 ## Future Improvements
@@ -263,6 +294,7 @@ Record actual test results before reporting the project as fully tested.
 - External identity provider integration.
 - Advanced analytics and reporting.
 - Automated testing.
+- Additional request filtering capabilities.
 
 ## Project Status
 

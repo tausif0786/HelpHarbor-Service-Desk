@@ -71,9 +71,9 @@ This document records the manual testing performed on HelpHarbor Service Desk. A
 |---|---|---|---|
 | UI-01 | Filter requests by Open status | Only Open requests are displayed | Passed - Open status filter verified |
 | UI-02 | Search by request title and request code | Matching request appears for both searches | Passed - both search methods verified |
-| UI-03 | Filter requests by Closed status | Only Closed requests are displayed | Pending - not yet verified |
+| UI-03 | Filter requests by Closed status | Only Closed requests are displayed | Passed - Closed status filter verified |
 
-**Note:** A separate Priority Filter was not visible in the tested UI, so it is not recorded as a passed feature.
+**Note:** A separate Priority Filter was not visible in the tested UI, so it is not recorded as an implemented feature.
 
 ## 8. Review Evidence
 
@@ -92,6 +92,6 @@ Do not include real employee personal data, passwords, authentication tokens or 
 ## 9. Testing Notes
 
 - Passed results are based on the testing history and observed responses recorded during manual verification.
-- Pending tests must be executed before being marked Passed.
+- All listed authentication, RBAC, request validation, SLA, workflow, database integrity and UI scenarios are marked Passed based on recorded testing.
 - No Priority Filter functionality is claimed because it was not visible in the tested interface.
 - Keep test screenshots and database evidence available for project review.
